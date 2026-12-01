@@ -33,3 +33,16 @@ from sklearn.preprocessing import PolynomialFeatures
 # ---------- regressions step 1: reshape X to 2D for sklearn ----------
 rating_2d = np.array(rating).reshape(-1, 1)    # sklearn needs X as a column: [60, 72] -> [[60], [72]]
 finish_time_array = np.array(finish_time)      # y can stay a normal 1D list, just turned into an array
+
+# ---------- regressions step 2: LinearRegression, record slope, R^2, intercept ----------
+linear_model = LinearRegression()                              # creates the straight-line model
+linear_model.fit(rating_2d, finish_time_array)                 # finds the best line through the points
+linear_slope = linear_model.coef_[0]                           # slope: how many seconds change per 1 rating point
+linear_intercept = linear_model.intercept_                     # intercept: where the line crosses rating = 0
+linear_r2 = linear_model.score(rating_2d, finish_time_array)   # R^2: 0 = no relationship, 1 = perfect relationship
+
+print("Number of horses used:", len(rating))
+print("LINEAR REGRESSION")
+print("  slope     =", round(linear_slope, 4), "seconds per rating point")
+print("  intercept =", round(linear_intercept, 4), "seconds")
+print("  R^2       =", round(linear_r2, 4))
