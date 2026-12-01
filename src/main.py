@@ -46,3 +46,14 @@ print("LINEAR REGRESSION")
 print("  slope     =", round(linear_slope, 4), "seconds per rating point")
 print("  intercept =", round(linear_intercept, 4), "seconds")
 print("  R^2       =", round(linear_r2, 4))
+
+# ---------- regressions step 3: PolynomialFeatures(degree=3) + another LinearRegression on top ----------
+degree = 3                                                     # try 2 if 3 looks weird
+poly = PolynomialFeatures(degree=degree)                       # will turn each rating x into [1, x, x^2, x^3]
+rating_poly = poly.fit_transform(rating_2d)                    # the new table with the powers of rating
+poly_model = LinearRegression()                                # second LinearRegression, on top of the powers
+poly_model.fit(rating_poly, finish_time_array)                 # finds the best number in front of x, x^2, x^3
+poly_r2 = poly_model.score(rating_poly, finish_time_array)     # R^2 of the curve
+
+print("POLYNOMIAL REGRESSION (degree", degree, ")")
+print("  R^2       =", round(poly_r2, 4))
