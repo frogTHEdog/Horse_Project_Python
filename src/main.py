@@ -42,7 +42,25 @@ linear_intercept = linear_model.intercept_
 linear_r2 = linear_model.score(rating_2d, finish_time_array)
 
 print("Number of horses used:", len(rating))
-print("Linear regression")
+print("Linear regression :")
 print("  slope     =", round(linear_slope, 4), "seconds per rating point")
 print("  intercept =", round(linear_intercept, 4), "seconds")
 print("  R^2       =", round(linear_r2, 4))
+
+
+#Polynomial regression features(degree=3)
+degree = 3
+poly = PolynomialFeatures(degree=degree)
+rating_poly = poly.fit_transform(rating_2d)
+poly_model = LinearRegression()
+poly_model.fit(rating_poly, finish_time_array)
+poly_r2 = poly_model.score(rating_poly, finish_time_array)
+
+print("Polynomial regression (degree", degree, "):")
+print("  R^2       =", round(poly_r2, 4))
+
+
+#predictions so the curve is continuous
+rating_line = np.linspace(min(rating), max(rating), 200).reshape(-1, 1)
+linear_prediction = linear_model.predict(rating_line)
+poly_prediction = poly_model.predict(poly.transform(rating_line))
