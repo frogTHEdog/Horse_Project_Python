@@ -24,3 +24,8 @@ with open(f"data/performance.csv", newline="", encoding="utf-8") as file:
             finish_time.append(time_to_seconds(time_text)) # and converts the time and adds it to the list
 
         
+import numpy as np                                         # numpy: lets us do math on whole lists at once
+import matplotlib.pyplot as plt                            # matplotlib: scatter and line plots
+import seaborn as sns                                      # seaborn: density plot (kdeplot)
+from sklearn.linear_model import LinearRegression          # finds the best straight line
+from sklearn.preprocessing import PolynomialFeatures
