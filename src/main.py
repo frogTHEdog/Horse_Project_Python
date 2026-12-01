@@ -64,3 +64,14 @@ print("  R^2       =", round(poly_r2, 4))
 rating_line = np.linspace(min(rating), max(rating), 200).reshape(-1, 1)
 linear_prediction = linear_model.predict(rating_line)
 poly_prediction = poly_model.predict(poly.transform(rating_line))
+
+
+# Scatter plot
+plt.figure(figsize=(10, 6))
+plt.scatter(rating, finish_time, alpha=0.5, s=15, color="gray")
+plt.title("Scatter Plot: Horse Rating vs Finish Time (1400 m, Turf, Good)")
+plt.xlabel("Horse rating")
+plt.ylabel("Finish time (seconds)")
+plt.grid(alpha=0.3)
+plt.savefig("scatter_graph.png")
+plt.show()
