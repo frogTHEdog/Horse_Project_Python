@@ -75,3 +75,25 @@ plt.ylabel("Finish time (seconds)")
 plt.grid(alpha=0.3)
 plt.savefig("scatter_graph.png")
 plt.show()
+
+
+# Line plot
+times_per_rating: dict[float, list[float]] = {}
+for r, t in zip(rating, finish_time):
+    if r not in times_per_rating:
+        times_per_rating[r] = []
+    times_per_rating[r].append(t)
+
+sorted_ratings: list[float] = sorted(times_per_rating)
+average_times: list[float] = []
+for r in sorted_ratings:
+    average_times.append(sum(times_per_rating[r]) / len(times_per_rating[r]))
+
+plt.figure(figsize=(10, 6))
+plt.plot(sorted_ratings, average_times, color="green", marker="o", markersize=3)
+plt.title("Line Plot: Average Finish Time for Each Horse Rating")
+plt.xlabel("Horse rating")
+plt.ylabel("Average finish time (seconds)")
+plt.grid(alpha=0.3)
+plt.savefig("line_graph.png")
+plt.show()
