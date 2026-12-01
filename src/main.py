@@ -108,3 +108,20 @@ plt.ylabel("Density")
 plt.grid(alpha=0.3)
 plt.savefig("density_graph.png")
 plt.show()
+
+
+
+# Graph to compare linear and polynomial regression
+plt.figure(figsize=(10, 6))
+plt.scatter(rating, finish_time, alpha=0.3, s=10, color="gray", label="Horses")
+plt.plot(rating_line, linear_prediction, color="blue", linewidth=2,
+         label=f"Linear regression (R² = {linear_r2:.3f})")
+plt.plot(rating_line, poly_prediction, color="red", linewidth=2,
+         label=f"Polynomial regression, degree {degree} (R² = {poly_r2:.3f})")
+plt.title("Linear vs Polynomial Regression: Horse Rating vs Finish Time")
+plt.xlabel("Horse rating")
+plt.ylabel("Finish time (seconds)")
+plt.legend()
+plt.grid(alpha=0.3)
+plt.savefig("regression_graph.png")
+plt.show()
