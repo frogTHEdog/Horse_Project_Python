@@ -8,7 +8,7 @@ def time_to_seconds(time_text: str) -> float: # converts time "min:sec:ms" to se
 
 rating: list[float] = []
 finish_time: list[float] = []
-with open(f"data/performance.csv", newline="", encoding="utf-8") as file:
+with open(f"../data/performance.csv", newline="", encoding="utf-8") as file:
     for performance in csv.DictReader(file): #csv.DictReader allows to read columns by names, not indexes
         rating_text = performance["rating"].strip() # strip removes blank spaces
         time_text = performance["finish_time"].strip()
@@ -30,3 +30,19 @@ import seaborn as sns
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
 
+# reshape X to 2D for sklearn
+rating_2d = np.array(rating).reshape(-1, 1)
+finish_time_array = np.array(finish_time)
+
+#LinearRegression
+linear_model = LinearRegression()
+linear_model.fit(rating_2d, finish_time_array)
+linear_slope = linear_model.coef_[0]
+linear_intercept = linear_model.intercept_
+linear_r2 = linear_model.score(rating_2d, finish_time_array)
+
+print("Number of horses used:", len(rating))
+print("Linear regression")
+print("  slope     =", round(linear_slope, 4), "seconds per rating point")
+print("  intercept =", round(linear_intercept, 4), "seconds")
+print("  R^2       =", round(linear_r2, 4))
