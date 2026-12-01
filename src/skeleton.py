@@ -3,14 +3,12 @@ the skeleton:
 
 functions: 
     data sort: -> Maryana
-        1. pull info from both of the files and assign to variables:
-            a. horse ID and age from horses.csv
-            b. horse ID and finish time from performance.csv 
+        1. pull info from performance.csv assign to variables:
+            a. horse rating and horse finish time 
         2. do try: except for missing values in the variables
         3. convert the time to seconds if its in minutes, check that finish time is only taken from
-        the same distance, and same discipline. remove outliers
+        the same distance, and same discipline, same going. remove outliers
         
-
     regressions: -> Lucia
         1. reshape X to 2D for sklearn 
         2. do LinearRegression(), record slope, R^2, intercept
