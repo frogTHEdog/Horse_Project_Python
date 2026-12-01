@@ -24,3 +24,9 @@ with open(f"data/performance.csv", newline="", encoding="utf-8") as file:
             finish_time.append(time_to_seconds(time_text)) # and converts the time and adds it to the list
 
         
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
+
