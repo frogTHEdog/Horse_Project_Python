@@ -1,4 +1,9 @@
 import csv
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import PolynomialFeatures
 
 def time_to_seconds(time_text: str) -> float: # converts time "min:sec:ms" to seconds
     minutes, seconds, miliseconds = time_text.split(":") # splits the time into 'min', 'sec', 'ms'
@@ -23,12 +28,6 @@ with open(f"../data/performance.csv", newline="", encoding="utf-8") as file:
             rating.append(float(rating_text)) # if conditions are met, adds the float of the rating to the list
             finish_time.append(time_to_seconds(time_text)) # and converts the time and adds it to the list
 
-        
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-from sklearn.linear_model import LinearRegression
-from sklearn.preprocessing import PolynomialFeatures
 
 # reshape X to 2D for sklearn
 rating_2d = np.array(rating).reshape(-1, 1)
