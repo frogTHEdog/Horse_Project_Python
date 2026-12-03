@@ -1,3 +1,5 @@
+#@author: Maryana Konyukova, Lucia Perez, Nu Kim Anh Ton
+#Importing necessary libraries
 import csv
 import numpy as np
 import matplotlib.pyplot as plt
@@ -5,7 +7,7 @@ import seaborn as sns
 from sklearn.linear_model import LinearRegression
 from sklearn.preprocessing import PolynomialFeatures
 
-def time_to_seconds(time_text: str) -> float: # converts time "min:sec:ms" to seconds
+def time_to_seconds(time_text: str) -> float: # Function to converts time "min:sec:ms" to seconds
     minutes, seconds, miliseconds = time_text.split(":") # splits the time into 'min', 'sec', 'ms'
     return int(minutes) * 60 + int(seconds) + int(miliseconds) / 10 ** len(miliseconds) 
     # returns sum of converted minutes into s by *60, + seconds, + divided ms by the amount of characters it has
